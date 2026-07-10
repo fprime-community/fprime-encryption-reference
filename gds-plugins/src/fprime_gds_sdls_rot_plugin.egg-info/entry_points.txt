@@ -1,2 +1,0 @@
-[fprime_gds]
-sdls_rot_plugin = sdls_rot_plugin:SdlsRotSpacePacketSpaceDataLinkFramerDeframer
