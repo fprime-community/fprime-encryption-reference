@@ -27,16 +27,30 @@ def test_frame_empty_data(key_file):
     assert framer.frame(b"") == struct.pack(">H", 0x1234)
 
 
-def test_deframe_pass_through(key_file):
+def test_deframe_rot_sa_decrypts(key_file):
     framer = SdlsRotFramerDeframer(key_file, 1)
-    packet, remaining, discarded = framer.deframe(b"\x01\x02\x03")
+    data = bytes(range(256))
+    packet, remaining, discarded = framer.deframe(framer.frame(data))
+    assert (packet, remaining, discarded) == (data, b"", b"")
+
+
+def test_deframe_other_sa_passes_through(key_file):
+    framer = SdlsRotFramerDeframer(key_file, 1)
+    packet, remaining, discarded = framer.deframe(struct.pack(">H", 0) + b"\x01\x02\x03")
     assert (packet, remaining, discarded) == (b"\x01\x02\x03", b"", b"")
+
+
+def test_deframe_short_data(key_file):
+    framer = SdlsRotFramerDeframer(key_file, 1)
     assert framer.deframe(b"") == (None, b"", b"")
+    assert framer.deframe(b"\x00") == (None, b"", b"")
 
 
 def test_deframe_all_terminates(key_file):
     framer = SdlsRotFramerDeframer(key_file, 1)
-    packets, remaining, discarded = framer.deframe_all(b"\x01\x02\x03", no_copy=False)
+    packets, remaining, discarded = framer.deframe_all(
+        struct.pack(">H", 0) + b"\x01\x02\x03", no_copy=False
+    )
     assert packets == [b"\x01\x02\x03"]
     assert remaining == b""
     assert discarded == b""

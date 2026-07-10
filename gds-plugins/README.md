@@ -18,8 +18,10 @@ SDLS ROT-byte reference encryption. It registers a framing selection named
 
 This mirrors the flight uplink path of the `ComCcsdsSdls` subtopology used by
 `ReferenceDeployment`: TC deframer → `CcsdsSdlsDeframer` → `SdlsSaRouter` →
-`RotByteDecryptor` → space packet deframer. The reference deployment does not
-apply SDLS on the downlink, so the SDLS layer deframes as a pass-through.
+`RotByteDecryptor` → space packet deframer. On the downlink, the flight
+`CcsdsSdlsFramer` prepends the SA index it encrypted with; the plugin strips
+it and ROT-decrypts when the SA matches `--rot-sa-index` (other SAs, e.g. the
+plaintext default SA 0, pass through unmodified).
 
 ## Installation
 

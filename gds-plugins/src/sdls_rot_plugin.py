@@ -15,9 +15,10 @@ The plugin registers a "framing" selection named `ccsds-sdls-rot` composed of
 3. CCSDS Space Data Link (TC/TM) transfer framing
 
 matching the uplink path of the ComCcsdsSdls subtopology (TC deframer ->
-SDLS deframer -> SA router -> ROT decryptor -> space packet deframer). The
-reference deployment does not apply SDLS on the downlink, so the SDLS layer
-deframes as a pass-through.
+SDLS deframer -> SA router -> ROT decryptor -> space packet deframer). On
+the downlink, the SDLS framer prepends the SA index it encrypted with; the
+plugin strips it and ROT-decrypts when the SA matches the configured ROT SA
+(other SAs, e.g. the plaintext default, pass through unmodified).
 """
 
 import struct
@@ -42,8 +43,9 @@ class SdlsRotFramerDeframer(FramerDeframer):
 
     Framing adds the 1-byte key (read from a key file) to each byte of the
     data, then prepends the big-endian U16 SA index consumed by the flight
-    CcsdsSdlsDeframer. Deframing is a pass-through: the reference deployment
-    downlink carries no SDLS layer.
+    CcsdsSdlsDeframer. Deframing strips the SA index prepended by the flight
+    CcsdsSdlsFramer and ROT-decrypts when it matches the configured ROT SA;
+    other SAs are treated as plaintext.
     """
 
     SA_HEADER_SIZE = 2
@@ -60,10 +62,14 @@ class SdlsRotFramerDeframer(FramerDeframer):
         return struct.pack(">H", self.sa_index) + rotated
 
     def deframe(self, data, no_copy=False):
-        """Pass-through: the reference deployment downlink is not SDLS-framed"""
-        if not data:
+        """Strip the SA index and decrypt when the SA matches the ROT SA"""
+        if not data or len(data) < self.SA_HEADER_SIZE:
             return None, b"", b""
-        return data, b"", b""
+        (sa_index,) = struct.unpack_from(">H", data)
+        payload = data[self.SA_HEADER_SIZE :]
+        if sa_index == self.sa_index:
+            payload = bytes((byte - self.key_byte) & 0xFF for byte in payload)
+        return payload, b"", b""
 
     @classmethod
     def get_arguments(cls):
