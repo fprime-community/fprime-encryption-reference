@@ -65,4 +65,13 @@ module ReferenceDeployment {
 
   instance comDriver: Drv.TcpClient base id 0x10014000
 
+  @ File-backed SDLS key manager supplying the 1-byte ROT key
+  instance keyManager: Svc.Ccsds.SdlsFileKeyManager base id 0x10015000
+
+  @ Sample (NOT SECURE) ROT-byte encryptor
+  instance rotByteEncryptor: EncryptionReference.RotByteEncryptor base id 0x10016000
+
+  @ Sample (NOT SECURE) ROT-byte decryptor
+  instance rotByteDecryptor: EncryptionReference.RotByteDecryptor base id 0x10017000
+
 }

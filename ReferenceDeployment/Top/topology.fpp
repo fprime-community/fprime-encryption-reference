@@ -32,6 +32,9 @@ module ReferenceDeployment {
     instance timer
     instance comDriver
     instance cmdSeq
+    instance keyManager
+    instance rotByteEncryptor
+    instance rotByteDecryptor
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -126,6 +129,20 @@ module ReferenceDeployment {
       # Command Sequencer
       cmdSeq.comCmdOut -> CdhCore.cmdDisp.seqCmdBuff
       CdhCore.cmdDisp.seqCmdStatus -> cmdSeq.cmdResponseIn
+    }
+
+    connections SdlsRotByte {
+      # SA router port 1 (SA 1) <-> sample ROT-byte decryptor (NOT SECURE)
+      ComCcsdsSdls.saRouter.saDecryptOut[SdlsCfg.SaRouterPorts.ROT]       -> rotByteDecryptor.decryptIn
+      rotByteDecryptor.decryptOut       -> ComCcsdsSdls.saRouter.saDecryptIn[SdlsCfg.SaRouterPorts.ROT]
+      ComCcsdsSdls.saRouter.saDecryptReturnOut[SdlsCfg.SaRouterPorts.ROT] -> rotByteDecryptor.decryptReturnIn
+      rotByteDecryptor.bufferReturnOut  -> ComCcsdsSdls.saRouter.saBufferReturnIn[SdlsCfg.SaRouterPorts.ROT]
+
+      # ROT key requests to the file-backed key manager
+      # NOTE: the encryptor awaits the downlink SDLS encryption layer; only its key
+      # port is connected for now
+      rotByteDecryptor.keyGet -> keyManager.keyGet
+      rotByteEncryptor.keyGet -> keyManager.keyGet
     }
 
     connections ReferenceDeployment {
