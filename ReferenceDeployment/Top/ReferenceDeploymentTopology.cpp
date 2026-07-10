@@ -49,6 +49,9 @@ void configureTopology() {
 
     // Command sequencer needs to allocate memory to hold contents of command sequences
     cmdSeq.allocateBuffer(0, mallocator, 5 * 1024);
+
+    // Key manager supplies the 1-byte key for the sample (NOT SECURE) ROT-byte cipher
+    keyManager.configure("rot.key", EncryptionReference::RotByteDecryptor::ROT_KEY_LENGTH);
 }
 
 void setupTopology(const TopologyState& state) {
