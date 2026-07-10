@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "SAMPLE ONLY -- NOT SECURE: F Prime GDS framing plugin for the ROT-byte SDLS reference encryption"
 dependencies = [
     "pluggy>=1.3.0",
-    "fprime-gds>=4.0.0"
+    "fprime-gds"
 ]
 
 [project.entry-points.fprime_gds]
