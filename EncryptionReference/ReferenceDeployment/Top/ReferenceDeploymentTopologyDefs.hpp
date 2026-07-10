@@ -23,7 +23,7 @@
 #include "Svc/Subtopologies/ComCcsds/Ports_ComBufferQueueEnumAc.hpp"
 
 // Include autocoded FPP constants
-#include "ReferenceDeployment/Top/FppConstantsAc.hpp"
+#include "EncryptionReference/ReferenceDeployment/Top/FppConstantsAc.hpp"
 
 /**
  * \brief required ping constants

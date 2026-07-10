@@ -17,7 +17,7 @@ fprime-util generate
 fprime-util build
 ```
 
-The deployment binary is installed to `build-artifacts/Linux/ReferenceDeployment/bin/ReferenceDeployment`.
+The deployment binary is installed to `build-artifacts/Linux/EncryptionReference_ReferenceDeployment/bin/EncryptionReference_ReferenceDeployment`.
 
 > Note: there is no GDS clear-text SDLS plugin yet, so uplink/downlink cannot be exercised end-to-end with the GDS at this time.
 
@@ -25,5 +25,5 @@ The deployment binary is installed to `build-artifacts/Linux/ReferenceDeployment
 
 | Directory | Description |
 |---|---|
-| `ReferenceDeployment/` | Deployment using the `ComCcsdsSdls` subtopology for communications |
+| `EncryptionReference/ReferenceDeployment/` | Deployment using the `ComCcsdsSdls` subtopology for communications |
 | `lib/fprime` | F´ framework submodule (LeStarch/fprime `encryption-interfaces` branch) |
