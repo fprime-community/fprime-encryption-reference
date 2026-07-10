@@ -17,6 +17,5 @@ fprime_setup_included_code()
 
 # This includes project-wide configuration overrides
 add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/config")
-# This includes project-wide objects
+# This includes project-wide objects and the deployment
 add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/EncryptionReference")
-add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/ReferenceDeployment/")

@@ -4,9 +4,9 @@
 //
 // ======================================================================
 // Provides access to autocoded functions
-#include <ReferenceDeployment/Top/ReferenceDeploymentTopologyAc.hpp>
+#include <EncryptionReference/ReferenceDeployment/Top/ReferenceDeploymentTopologyAc.hpp>
 // Note: Uncomment when using Svc:TlmPacketizer
-//#include <ReferenceDeployment/Top/ReferenceDeploymentPacketsAc.hpp>
+//#include <EncryptionReference/ReferenceDeployment/Top/ReferenceDeploymentPacketsAc.hpp>
 
 // Necessary project-specified types
 #include <Fw/Types/MallocAllocator.hpp>

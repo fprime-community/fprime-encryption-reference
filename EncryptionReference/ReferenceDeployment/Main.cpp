@@ -4,7 +4,7 @@
 //
 // ======================================================================
 // Used to access topology functions
-#include <ReferenceDeployment/Top/ReferenceDeploymentTopology.hpp>
+#include <EncryptionReference/ReferenceDeployment/Top/ReferenceDeploymentTopology.hpp>
 // OSAL initialization
 #include <Os/Os.hpp>
 // Used for signal handling shutdown
