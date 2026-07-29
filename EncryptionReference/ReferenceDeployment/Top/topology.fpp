@@ -33,7 +33,6 @@ module ReferenceDeployment {
     instance comDriver
     instance cmdSeq
     instance keyManager
-    instance rotByteEncryptor
     instance rotByteDecryptor
 
   # ----------------------------------------------------------------------
@@ -138,11 +137,12 @@ module ReferenceDeployment {
       ComCcsdsSdls.saRouter.saDecryptReturnOut[SdlsCfg.SaRouterPorts.ROT] -> rotByteDecryptor.decryptReturnIn
       rotByteDecryptor.bufferReturnOut  -> ComCcsdsSdls.saRouter.saBufferReturnIn[SdlsCfg.SaRouterPorts.ROT]
 
-      # ROT key requests to the file-backed key manager
-      # NOTE: the encryptor awaits the downlink SDLS encryption layer; only its key
-      # port is connected for now
-      rotByteDecryptor.keyGet -> keyManager.keyGet
-      rotByteEncryptor.keyGet -> keyManager.keyGet
+      # ROT key requests to the file-backed key manager. The downlink encryptor is
+      # the ComCcsdsSdls config-module instance (overridden in config/ to the sample
+      # ROT-byte encryptor); label downlink frames to match via the sdlsFramer
+      # SA_INDEX parameter (set to the ROT SA, 1).
+      rotByteDecryptor.keyGet          -> keyManager.keyGet
+      ComCcsdsSdls.encryptor.keyGet    -> keyManager.keyGet
     }
 
     connections ReferenceDeployment {
