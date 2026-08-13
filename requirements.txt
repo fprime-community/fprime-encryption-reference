@@ -5,4 +5,4 @@
 -r ./lib/fprime/requirements.txt
 
 # GDS with SDLS encryption support (overrides the stock fprime-gds)
-fprime-gds @ git+https://github.com/LeStarch/fprime-gds.git@encryption-interfaces
+fprime-gds @ git+https://github.com/nasa/fprime-gds.git

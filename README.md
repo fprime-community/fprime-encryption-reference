@@ -26,4 +26,4 @@ The deployment binary is installed to `build-artifacts/Linux/EncryptionReference
 | Directory | Description |
 |---|---|
 | `EncryptionReference/ReferenceDeployment/` | Deployment using the `ComCcsdsSdls` subtopology for communications |
-| `lib/fprime` | F´ framework submodule (LeStarch/fprime `encryption-interfaces` branch) |
+| `lib/fprime` | F´ framework submodule (`nasa/fprime` `devel` branch) |
